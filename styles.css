@@ -1,0 +1,158 @@
+/* ...existing code... */
+:root{
+    --bg1: #356030;
+    --bg2: #356030;
+    --card-bg: #356030;
+    --glass: rgba(255,255,255,0.02);
+    --accent: #000000;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, Helvetica, sans-serif;
+    background: linear-gradient(120deg, var(--bg1), var(--bg2) 50%, #000000);
+    color: #eaf6ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.container {
+    background: linear-gradient(180deg, var(--card-bg), rgba(5,12,25,0.55));
+    padding: 22px 20px 36px;
+    border-radius: 14px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.02) inset;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* labels e inputs */
+label {
+    font-size: 0.95rem;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    color: #d8f6ff;
+}
+
+select,
+input {
+    width: 92%;
+    padding: 12px 14px;
+    margin: 8px auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, var(--glass), rgba(255,255,255,0.01));
+    outline: none;
+    font-size: 1rem;
+    color: #eaf6ff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    transition: 0.18s;
+}
+
+input::placeholder { color: rgba(230,245,255,0.45); }
+select:focus, input:focus {
+    transform: translateY(-1px);
+    border-color: rgba(0,214,255,0.55);
+    box-shadow: 0 6px 18px rgba(0,214,255,0.06);
+}
+
+/* botão */
+button {
+    width: 100%;
+    max-width: 260px;
+    margin: 14px auto 0 auto;
+    display: block;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, var(--accent), #4be39e);
+    border: none;
+    border-radius: 10px;
+    color: #012;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s;
+    box-shadow: 0 8px 20px rgba(0,214,255,0.09);
+}
+
+button:active { transform: translateY(1px) scale(0.995); }
+button:hover { box-shadow: 0 14px 30px rgba(0,214,255,0.12); }
+
+/* resultado */
+#resultado {
+    margin-top: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-height: 1.2em;
+}
+
+/* visualização do triângulo */
+#visualizacao-triangulo {
+    margin: 20px auto 10px auto;
+    width: 92%;
+    max-width: 320px;
+    height: 180px;
+    position: relative;
+}
+
+#triangulo-fundo {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Triângulo com gradiente e borda sutil */
+#triangulo-fundo::before {
+    content: '';
+    position: absolute;
+    left: 26px; bottom: 26px;
+    width: 0; height: 0;
+    border-left: 180px solid rgba(9, 214, 255, 0.22);
+    border-top: 120px solid transparent;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.6));
+}
+
+/* legendas dos valores */
+.valor-triangulo {
+    position: absolute;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 4px 6px;
+    background: rgba(210, 210, 210, 0.45);
+    border-radius: 6px;
+    pointer-events: none;
+    border: 1px solid rgba(255, 0, 0, 0.03);
+}
+
+#valor-oposto { left: 6px; top: 38%; transform: translateY(-50%); }
+#valor-adjacente { left: 46%; bottom: 10px; transform: translateX(-50%); }
+#valor-angulo { left: 4px; bottom: 4px; font-size: 0.95rem; }
+#valor-hipotenusa { left: 122px; top: 24px; transform: rotate(-28deg); font-size: 0.95rem; }
+
+/* responsividade */
+@media(max-width:480px) {
+    h1 { font-size: 1.15rem; padding: 0 8px; }
+    .container { padding: 14px; }
+    select, input { width: 96%; margin: 8px auto; font-size: 0.98rem; }
+    button { font-size: 0.98rem; max-width: 100%; }
+    #visualizacao-triangulo { height: 120px; }
+    #triangulo-fundo::before { left: 15px; bottom: 15px; border-left: 110px solid rgba(0,214,255,0.2); border-top: 70px solid transparent; }
+}
